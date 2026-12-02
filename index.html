@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbity AI — Your AI Marketing Team. Always Working.</title>
+<meta name="description" content="Connect your channels, activate AI agents and automate your digital marketing from one workspace.">
+<meta name="theme-color" content="#7047EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237047EB'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='24' cy='9' r='2.5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+<style>
+/* ============ 1. Design tokens ============ */
+:root{
+  --bg:#FFFFFF; --bg-2:#F8F7FF;
+  --purple:#7047EB; --violet:#8B5CF6; --indigo:#4F46E5;
+  --lavender:#EDE9FE; --light-violet:#F5F3FF; --cyan:#38BDF8;
+  --text:#17152B; --text-2:#64617A; --muted:#9692A8;
+  --border:#EAE7F2; --card:#FFFFFF;
+  --success:#16A36A; --warning:#F59E0B; --error:#EF4444;
+  --grad:linear-gradient(135deg,#7047EB 0%,#8B5CF6 50%,#4F46E5 100%);
+  --grad-soft:linear-gradient(135deg,#F5F3FF 0%,#EEF2FF 100%);
+  --grad-hero:radial-gradient(circle at 50% 40%,rgba(139,92,246,.15),transparent 65%);
+  --shadow-sm:0 1px 2px rgba(23,21,43,.04),0 2px 8px rgba(23,21,43,.04);
+  --shadow-md:0 8px 30px rgba(79,70,229,.10),0 2px 6px rgba(23,21,43,.04);
+  --shadow-lg:0 30px 80px rgba(79,70,229,.18),0 8px 20px rgba(23,21,43,.06);
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --r-sm:10px; --r-md:14px; --r-lg:20px;
+  --wrap:1200px; --pad:clamp(20px,5vw,40px);
+  --section:clamp(72px,10vw,128px);
+  --nav-h:68px;
+}
+
+/* ============ 2. Base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--text);color:#fff;padding:10px 16px;border-radius:8px;z-index:200;transition:top .2s}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+section{position:relative;padding-block:var(--section)}
+.alt{background:var(--bg-2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--purple);background:var(--light-violet);border:1px solid var(--lavender);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--purple)}
+.h2{font-size:clamp(30px,4.6vw,48px);line-height:1.1;letter-spacing:-.03em;font-weight:700;max-width:18ch}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--text-2);max-width:56ch;margin-top:18px}
+.head{margin-bottom:clamp(40px,6vw,64px)}
+.head.center{text-align:center}
+.head.center .h2,.head.center .lead{margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{font-size:12px;color:var(--text-2)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--lavender);color:var(--indigo)}
+.tag.sample{background:#FEF3C7;color:#92400E}
+
+/* ============ 3. Buttons ============ */
+.btn{--h:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--h);padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;position:relative;isolation:isolate;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s,border-color .25s,color .25s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.btn:hover svg.arrow{transform:translateX(3px)}
+.btn:active{transform:scale(.98)}
+.btn-primary{color:#fff;background:var(--grad);background-size:200% 200%;background-position:0% 50%;box-shadow:0 6px 20px rgba(112,71,235,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{background-position:100% 50%;transform:translateY(-2px) scale(1.02);box-shadow:0 12px 30px rgba(112,71,235,.42),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost{background:#fff;border:1px solid var(--border);color:var(--text);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--violet);color:var(--purple);transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--indigo);box-shadow:0 10px 30px rgba(23,21,43,.25)}
+.btn-white:hover{transform:translateY(-2px) scale(1.02)}
+.btn-sm{--h:40px;padding:0 16px;font-size:14px;border-radius:10px}
+.btn-lg{--h:54px;padding:0 28px;font-size:16px}
+
+/* ============ 4. Navigation ============ */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);transition:background-color .3s,box-shadow .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-color:var(--border);box-shadow:0 4px 24px rgba(23,21,43,.04)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.brand-mark{width:32px;height:32px;flex:none}
+.nav-links{display:none;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-links a,.nav-links button{position:relative;padding:8px 14px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--text-2);transition:color .2s,background-color .2s}
+.nav-links a:hover,.nav-links button:hover{color:var(--text);background:var(--light-violet)}
+.nav-links a.active{color:var(--purple)}
+.nav-links a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--grad)}
+.nav-cta{display:none;align-items:center;gap:8px}
+.burger{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--border);background:#fff}
+.burger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;position:relative;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s var(--ease)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:99;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:12px var(--pad) 24px;display:grid;gap:4px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+.mobile-menu.open{opacity:1;visibility:visible;transform:none}
+.mobile-menu a,.mobile-menu .m-link{padding:14px 12px;border-radius:12px;font-weight:500;font-size:17px;text-align:left}
+.mobile-menu a:hover,.mobile-menu .m-link:hover{background:var(--light-violet)}
+.mobile-menu .btn{margin-top:12px}
+@media(min-width:960px){.nav-links,.nav-cta{display:flex}.burger,.mobile-menu{display:none}}
+
+/* ============ 5. Hero ============ */
+.hero{padding-top:calc(var(--nav-h) + clamp(40px,7vw,88px));padding-bottom:clamp(56px,8vw,96px);overflow:hidden;background:var(--grad-hero),#fff}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.blob.b1{width:520px;height:520px;background:rgba(139,92,246,.28);top:-160px;left:-120px;animation:drift1 22s ease-in-out infinite alternate}
+.blob.b2{width:460px;height:460px;background:rgba(56,189,248,.20);top:80px;right:-140px;animation:drift2 26s ease-in-out infinite alternate}
+.blob.b3{width:380px;height:380px;background:rgba(79,70,229,.16);bottom:-120px;left:35%;animation:drift1 30s ease-in-out infinite alternate-reverse}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:56px 56px;opacity:.45;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%)}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px 2px rgba(139,92,246,.6);opacity:0;animation:spark 9s linear infinite}
+@keyframes drift1{to{transform:translate3d(80px,60px,0) scale(1.1)}}
+@keyframes drift2{to{transform:translate3d(-90px,50px,0) scale(1.15)}}
+@keyframes spark{0%{opacity:0;transform:translateY(40px)}15%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translateY(-200px)}}
+.hero-copy{position:relative;text-align:center;max-width:1000px;margin-inline:auto}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;background:rgba(255,255,255,.8);border:1px solid var(--lavender);border-radius:999px;font-size:13.5px;font-weight:500;color:var(--text-2);box-shadow:var(--shadow-sm);margin-bottom:28px}
+.pill b{background:var(--grad);color:#fff;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:600}
+h1.hero-title{font-size:clamp(34px,6.4vw,70px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.08em}
+.hero-title .line>span{display:inline-block}
+.hero-sub{font-size:clamp(16px,1.9vw,20px);color:var(--text-2);max-width:620px;margin:24px auto 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.hero-trust{margin-top:22px;font-size:14px;color:var(--text-2);display:inline-flex;align-items:center;gap:8px}
+.hero-trust i{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(22,163,106,.15);animation:pulse 2.4s infinite}
+
+/* Hero entrance (pre-JS safe: animation runs via CSS) */
+.js .hero-title .line>span{transform:translateY(110%);animation:rise .9s var(--ease) forwards}
+.js .hero-title .line:nth-child(2)>span{animation-delay:.12s}
+.js .fade-up{opacity:0;transform:translateY(18px);animation:fadeUp .8s var(--ease) forwards;animation-delay:var(--d,0s)}
+.js .pop{opacity:0;transform:scale(.94);animation:popIn .8s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{transform:none}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@keyframes popIn{to{opacity:1;transform:none}}
+
+/* Dashboard */
+.stage{position:relative;margin-top:clamp(48px,7vw,80px);perspective:1800px}
+.dash-tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);will-change:transform}
+.dash{position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden;max-width:1060px;margin-inline:auto;animation:floatY 9s ease-in-out infinite}
+@keyframes floatY{50%{transform:translateY(-10px)}}
+.dash-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:#FCFBFF}
+.dash-bar i{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.dash-bar .url{margin-left:12px;flex:1;max-width:280px;background:var(--light-violet);border-radius:8px;font-size:12px;color:var(--text-2);padding:4px 12px}
+.dash-bar .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--success)}
+.dash-body{display:grid;grid-template-columns:1fr;text-align:left}
+.dash-side{display:none;padding:18px 14px;border-right:1px solid var(--border);background:#FCFBFF}
+.dash-side h4,.panel h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin-bottom:10px}
+.acct{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;font-size:13px;font-weight:500}
+.acct+.acct{margin-top:2px}
+.acct:hover{background:var(--light-violet)}
+.acct .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.acct .ic svg{width:14px;height:14px}
+.acct small{margin-left:auto;font-size:10.5px;color:var(--success);font-weight:600}
+.dash-main{padding:18px;display:grid;gap:14px}
+.dash-row{display:grid;gap:14px}
+.panel{border:1px solid var(--border);border-radius:var(--r-md);padding:14px;background:#fff;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.panel:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--lavender)}
+.mini-agents{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mini-agent{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--light-violet);border:1px solid var(--lavender)}
+.mini-agent .ai{width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.mini-agent .ai svg{width:16px;height:16px}
+.mini-agent b{display:block;font-size:12.5px;line-height:1.2}
+.mini-agent span{font-size:11px;color:var(--text-2);display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block;flex:none;animation:pulse 2.4s infinite}
+.dot.warn{background:var(--warning);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,106,.45)}70%{box-shadow:0 0 0 7px rgba(22,163,106,0)}100%{box-shadow:0 0 0 0 rgba(22,163,106,0)}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.kpi b{font-size:18px;letter-spacing:-.02em;display:block;line-height:1.2}
+.kpi span{font-size:11px;color:var(--text-2)}
+.kpi em{font-style:normal;font-size:11px;font-weight:600;color:var(--success)}
+.spark-chart{width:100%;height:64px}
+.sched li{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:7px 0}
+.sched li+li{border-top:1px dashed var(--border)}
+.sched time{font-weight:600;font-variant-numeric:tabular-nums;color:var(--indigo);width:50px;flex:none}
+.sched .st{margin-left:auto;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--light-violet);color:var(--indigo)}
+.feed{height:132px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.feed li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:6px 0;animation:feedIn .6s var(--ease)}
+.feed li .dot{margin-top:6px}
+.feed li small{display:block;color:var(--text-2);font-size:11px}
+@keyframes feedIn{from{opacity:0;transform:translateY(-10px)}}
+@media(min-width:760px){
+  .dash-body{grid-template-columns:200px 1fr}
+  .dash-side{display:block}
+  .dash-row.two{grid-template-columns:1.25fr 1fr}
+}
+
+/* floating chips */
+.float{position:absolute;display:none;align-items:center;gap:10px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);outline:1px solid var(--border);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow-md);font-size:12.5px;z-index:3;text-align:left;animation:floatY 7s ease-in-out infinite;animation-delay:var(--fd,0s)}
+.float b{display:block;font-size:13px;line-height:1.25}
+.float small{color:var(--text-2);font-size:11.5px}
+.float .fi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.float .fi svg{width:16px;height:16px}
+.f1{left:-2%;top:-4%}.f2{right:-2%;top:6%}.f3{left:-3%;bottom:14%}.f4{right:-1%;bottom:20%}
+.f5{left:42%;bottom:-24px}
+@media(min-width:1040px){.float{display:flex}}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+@media(min-width:1040px){.chips{display:none}}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow-sm)}
+
+/* ============ 6. Integrations ============ */
+.integr{padding-block:clamp(56px,8vw,96px);border-block:1px solid var(--border)}
+.integr .h2{font-size:clamp(26px,3.6vw,38px);max-width:24ch}
+.plat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:40px}
+@media(min-width:640px){.plat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.plat-grid{grid-template-columns:repeat(6,1fr)}}
+.plat{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 12px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;text-align:center}
+.plat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--lavender)}
+.plat .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.plat .logo svg{width:22px;height:22px}
+.plat b{font-size:14.5px}
+.legend{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:24px;font-size:13px;color:var(--text-2);text-align:center}
+
+/* ============ 7. Problem / Solution ============ */
+.split{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
+@media(min-width:960px){.split{grid-template-columns:1fr 1.1fr}.split.rev>:first-child{order:2}}
+.pains{margin-top:28px;display:grid;gap:4px}
+.pains li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);color:var(--text-2);font-size:15.5px;transition:color .3s,transform .3s var(--ease)}
+.pains li:hover{color:var(--text);transform:translateX(4px)}
+.pains .x{width:22px;height:22px;border-radius:50%;background:#FEE2E2;color:var(--error);display:grid;place-items:center;flex:none}
+.pains .x svg{width:12px;height:12px}
+.transition-line{margin-top:28px;font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.compare{display:grid;gap:16px}
+@media(min-width:640px){.compare{grid-template-columns:1fr 1fr}}
+.cmp{border-radius:var(--r-lg);padding:22px;border:1px solid var(--border);background:#fff;position:relative;overflow:hidden;min-height:300px}
+.cmp h3{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.cmp.before{background:repeating-linear-gradient(135deg,#fff 0 12px,#FBFAFE 12px 24px)}
+.cmp.after{background:var(--grad-soft);border-color:var(--lavender);box-shadow:var(--shadow-md)}
+.tabs-chaos{position:relative;height:200px}
+.tabs-chaos span{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--text-2);box-shadow:var(--shadow-sm);animation:jitter 5s ease-in-out infinite;animation-delay:var(--d)}
+.tabs-chaos span i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+@keyframes jitter{0%,100%{transform:translate(0,0) rotate(var(--r))}50%{transform:translate(6px,-6px) rotate(calc(var(--r)*-1))}}
+.cmp .meter{margin-top:14px;font-size:12.5px;color:var(--text-2)}
+.bar{height:8px;border-radius:8px;background:var(--border);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;border-radius:8px;transition:width 1.4s var(--ease)}
+.reveal.in .bar i{width:var(--w)}
+.before .bar i{background:var(--warning)}
+.after .bar i{background:var(--grad)}
+.hub{display:grid;gap:10px}
+.hub .row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--lavender);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:500}
+.hub .row .ai{width:26px;height:26px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.hub .row .ai svg{width:14px;height:14px}
+.hub .row .ok{margin-left:auto;color:var(--success);width:16px;height:16px}
+
+/* ============ 8. Agents ============ */
+.agents-layout{display:grid;gap:clamp(28px,4vw,48px);align-items:center}
+@media(min-width:1040px){.agents-layout{grid-template-columns:1.4fr 1fr}}
+.agent-grid{display:grid;gap:14px}
+@media(min-width:640px){.agent-grid{grid-template-columns:1fr 1fr}}
+.agent{--hue:var(--purple);position:relative;text-align:left;padding:20px;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;overflow:hidden;display:block;width:100%}
+.agent::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.12),transparent 70%);opacity:0;transition:opacity .3s}
+.agent:hover,.agent.on{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--violet)}
+.agent:hover::before,.agent.on::before{opacity:1}
+.agent .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;position:relative}
+.agent .ai{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--grad);box-shadow:0 8px 18px rgba(112,71,235,.3);transition:transform .35s var(--ease)}
+.agent:hover .ai,.agent.on .ai{transform:rotate(-6deg) scale(1.08)}
+.agent .ai svg{width:22px;height:22px}
+.agent .status{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--success);background:#ECFDF5;padding:3px 9px;border-radius:999px}
+.agent h3{font-size:17px;letter-spacing:-.01em;position:relative}
+.agent p{font-size:14px;color:var(--text-2);margin-top:6px;position:relative}
+.agent ul{margin-top:12px;display:grid;gap:4px;font-size:13px;color:var(--text-2);position:relative}
+.agent li{display:flex;gap:8px;align-items:center}
+.agent li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--violet);flex:none}
+.net{position:relative;width:100%;max-width:460px;margin-inline:auto;aspect-ratio:1}
+.net svg{width:100%;height:100%;overflow:visible}
+.net .link{stroke:var(--violet);stroke-width:1.5;fill:none;stroke-dasharray:4 6;opacity:.45;transition:opacity .3s,stroke-width .3s}
+.net .link.hl{opacity:1;stroke-width:2.5;stroke:var(--purple)}
+.net .ring{fill:none;stroke:var(--lavender);stroke-width:1.5}
+.net .node circle.c{fill:#fff;stroke:var(--lavender);stroke-width:2;transition:all .3s}
+.net .node.hl circle.c{stroke:var(--purple);fill:var(--light-violet);filter:drop-shadow(0 6px 14px rgba(112,71,235,.35))}
+.net .node .pulse{fill:none;stroke:var(--violet);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.net .node.hl .pulse{animation:ring 1.8s ease-out infinite}
+.net .node text{font-size:10px;font-weight:600;fill:var(--text);text-anchor:middle}
+.net .node svg{color:var(--purple)}
+.net .core circle{fill:url(#gcore)}
+.net .core text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
+.net .core .halo{fill:rgba(139,92,246,.18);transform-box:fill-box;transform-origin:center;animation:halo 3.2s ease-in-out infinite}
+.net .packet{fill:var(--cyan)}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes halo{50%{transform:scale(1.18);opacity:.5}}
+.net .link{animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-200}}
+
+/* ============ 9. Workflow ============ */
+.wf{position:relative;display:grid;gap:0;max-width:1100px;margin-inline:auto}
+.wf-goal{max-width:680px;margin:0 auto 36px;background:#fff;border:1px solid var(--lavender);border-radius:16px;box-shadow:var(--shadow-md);padding:6px 6px 6px 18px;display:flex;align-items:center;gap:12px}
+.wf-goal .prompt{flex:1;font-size:14.5px;color:var(--text);min-height:24px;text-align:left}
+.wf-goal .caret{display:inline-block;width:2px;height:1.1em;background:var(--purple);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.steps{display:grid;gap:0}
+.step{position:relative;display:flex;flex-direction:column;align-items:center}
+.step-card{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s,background-color .4s}
+.step-card .si{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--light-violet);color:var(--purple);flex:none;transition:all .4s var(--ease)}
+.step-card .si svg{width:20px;height:20px}
+.step-card b{display:block;font-size:14.5px;line-height:1.25}
+.step-card small{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:6px;margin-top:2px}
+.step-card .check{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;color:#fff;flex:none;transition:all .4s var(--ease)}
+.step-card .check svg{width:12px;height:12px;opacity:0;transition:opacity .3s}
+.step.active .step-card{border-color:var(--violet);box-shadow:0 14px 40px rgba(112,71,235,.2);transform:translateY(-2px)}
+.step.active .si{background:var(--grad);color:#fff}
+.step.active small{color:var(--indigo)}
+.step.done .check{background:var(--success);border-color:var(--success)}
+.step.done .check svg{opacity:1}
+.step.done .si{background:#ECFDF5;color:var(--success)}
+.conn{position:relative;width:2px;height:40px;background:var(--border);margin:0 auto;overflow:hidden;border-radius:2px;flex:none}
+.conn::before{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleY(0);transform-origin:top;transition:transform .7s var(--ease)}
+.conn.on::before{transform:scaleY(1)}
+.conn::after{content:"";position:absolute;left:-2px;top:-8px;width:6px;height:10px;border-radius:6px;background:#fff;box-shadow:0 0 10px 2px var(--cyan);opacity:0}
+.conn.on::after{opacity:1;animation:flowY 1.4s linear infinite}
+@keyframes flowY{to{top:100%}}
+@media(min-width:960px){
+  .steps{grid-template-columns:repeat(11,auto);align-items:center;justify-content:center}
+  .steps{grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr 40px 1fr 40px 1fr}
+  .step{height:100%}
+  .step-card{flex-direction:column;text-align:center;height:100%;padding:18px 12px;gap:10px}
+  .step-card .check{margin:0}
+  .step-card small{justify-content:center}
+  .conn{width:100%;height:2px}
+  .conn::before{transform:scaleX(0);transform-origin:left}
+  .conn.on::before{transform:scaleX(1)}
+  .conn::after{left:-8px;top:-2px;width:10px;height:6px}
+  .conn.on::after{animation:flowX 1.4s linear infinite}
+  @keyframes flowX{to{left:100%}}
+}
+.wf-ctl{display:flex;justify-content:center;gap:10px;margin-top:36px;flex-wrap:wrap}
+.wf-log{margin:20px auto 0;max-width:680px;font-size:13.5px;color:var(--text-2);text-align:center;min-height:22px}
+
+/* ============ 10. Content Studio ============ */
+.studio{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden;display:grid;text-align:left}
+@media(min-width:960px){.studio{grid-template-columns:1.1fr 1fr}}
+.st-left{padding:22px;display:grid;gap:18px;align-content:start}
+.st-right{padding:22px;background:var(--bg-2);border-top:1px solid var(--border);display:grid;gap:16px;align-content:start}
+@media(min-width:960px){.st-right{border-top:0;border-left:1px solid var(--border)}}
+.lbl{font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;font-weight:500;background:#fff;transition:all .25s var(--ease);min-height:40px}
+.seg button svg{width:16px;height:16px}
+.seg button:hover{border-color:var(--violet)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--light-violet);border-color:var(--purple);color:var(--indigo);box-shadow:0 0 0 3px rgba(112,71,235,.12)}
+.field{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#fff;font-size:14px;width:100%;color:var(--text);font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(112,71,235,.12)}
+textarea.field{resize:vertical;min-height:112px;line-height:1.55}
+.gen-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ideas{display:grid;gap:8px}
+.idea{text-align:left;padding:10px 12px;border:1px dashed var(--lavender);border-radius:10px;font-size:13.5px;color:var(--text-2);background:var(--light-violet);transition:all .25s var(--ease)}
+.idea:hover{border-style:solid;border-color:var(--violet);color:var(--text);transform:translateX(3px)}
+.hashtags{display:flex;flex-wrap:wrap;gap:6px}
+.hashtags button{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--lavender);color:var(--indigo);font-weight:500;transition:all .2s}
+.hashtags button:hover{background:var(--purple);color:#fff}
+.preview{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-md);max-width:380px;width:100%;margin-inline:auto;transition:all .4s var(--ease)}
+.pv-head{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.pv-av{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
+.pv-av svg{width:18px;height:18px}
+.pv-head b{font-size:13.5px;display:block;line-height:1.2}
+.pv-head small{font-size:11.5px;color:var(--text-2)}
+.pv-head .pv-plat{margin-left:auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;transition:background .3s}
+.pv-head .pv-plat svg{width:14px;height:14px}
+.pv-img{aspect-ratio:16/10;background:linear-gradient(135deg,#7047EB,#38BDF8);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.pv-img::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.14);right:-60px;top:-80px}
+.pv-img::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1);left:-40px;bottom:-60px}
+.pv-img span{position:relative;font-weight:700;font-size:clamp(18px,2.4vw,22px);letter-spacing:-.02em;line-height:1.2;z-index:1}
+.pv-body{padding:12px 14px 14px;font-size:13.5px;line-height:1.55;min-height:96px;white-space:pre-line}
+.pv-body .tags{color:var(--indigo);font-weight:500}
+.pv-actions{display:flex;gap:16px;padding:0 14px 14px;font-size:12px;color:var(--text-2)}
+.preview[data-p="linkedin"] .pv-img{aspect-ratio:2/1}
+.preview[data-p="x"] .pv-img{aspect-ratio:16/8}
+.sched-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sched-box .field{width:auto;flex:1;min-width:130px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);background:var(--text);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .4s var(--ease);z-index:300;max-width:calc(100vw - 32px);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 11. Analytics ============ */
+.an{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:clamp(16px,3vw,28px);text-align:left}
+.an-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:900px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{padding:16px;border:1px solid var(--border);border-radius:var(--r-md);transition:all .3s var(--ease)}
+.metric:hover{border-color:var(--lavender);box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.metric span{font-size:12.5px;color:var(--text-2)}
+.metric b{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.metric em{font-style:normal;font-size:12px;font-weight:600;color:var(--success)}
+.an-grid{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){.an-grid{grid-template-columns:1.7fr 1fr}}
+.chart-card{border:1px solid var(--border);border-radius:var(--r-md);padding:18px}
+.chart-card h3{font-size:14.5px;margin-bottom:4px}
+.chart{width:100%;height:auto;aspect-ratio:16/7;min-height:180px;overflow:visible}
+.chart .gridl{stroke:var(--border);stroke-width:1}
+.chart .axis{font-size:10px;fill:var(--text-2)}
+.chart .line{fill:none;stroke:url(#gline);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.chart .line2{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;opacity:.9}
+.chart .area{fill:url(#garea);opacity:0;transition:opacity 1s .6s}
+.chart.drawn .line,.chart.drawn .line2{stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease)}
+.chart.drawn .area{opacity:1}
+.chart .pt{fill:#fff;stroke:var(--purple);stroke-width:2.5;opacity:0;transition:opacity .4s 1.6s}
+.chart.drawn .pt{opacity:1}
+.legend-i{display:flex;gap:16px;font-size:12px;color:var(--text-2);margin-top:8px}
+.legend-i i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.camp{display:grid;gap:14px;margin-top:12px}
+.camp .top{display:flex;justify-content:space-between;font-size:13px;font-weight:500}
+.camp .top span:last-child{color:var(--text-2);font-variant-numeric:tabular-nums}
+.camp .bar{margin-top:6px}
+.camp .bar i{background:var(--grad)}
+
+/* ============ 12. How it works ============ */
+.how{display:grid;gap:20px;position:relative}
+@media(min-width:900px){.how{grid-template-columns:repeat(3,1fr);gap:28px}}
+.how-step{position:relative;padding:28px;background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);transition:all .4s var(--ease);overflow:hidden}
+.how-step:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--lavender)}
+.how-step .num{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
+.how-step h3{font-size:20px;letter-spacing:-.02em;margin-top:18px}
+.how-step p{color:var(--text-2);margin-top:8px;font-size:15px}
+.how-step .mini{margin-top:22px;height:56px;display:flex;align-items:center;gap:8px}
+.how-step .mini span{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.how-step .mini svg{width:18px;height:18px}
+.how-line{display:none}
+@media(min-width:900px){
+  .how-line{display:block;position:absolute;left:16%;right:16%;top:56px;height:2px;z-index:0}
+  .how-line line{stroke:var(--lavender);stroke-width:2;stroke-dasharray:6 6}
+  .how-step{z-index:1}
+}
+
+/* ============ 13. Final CTA ============ */
+.cta{padding-block:clamp(48px,7vw,96px)}
+.cta-box{position:relative;overflow:hidden;border-radius:clamp(20px,3vw,32px);background:var(--grad);color:#fff;text-align:center;padding:clamp(48px,8vw,96px) var(--pad);isolation:isolate}
+.cta-box .orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;will-change:transform}
+.cta-box .o1{width:380px;height:380px;background:rgba(56,189,248,.45);left:-100px;top:-120px;animation:drift1 14s ease-in-out infinite alternate}
+.cta-box .o2{width:420px;height:420px;background:rgba(255,255,255,.22);right:-120px;bottom:-160px;animation:drift2 18s ease-in-out infinite alternate}
+.cta-box::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 75%);mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.cta-box h2{font-size:clamp(30px,5.2vw,56px);letter-spacing:-.035em;line-height:1.08;max-width:18ch;margin-inline:auto;font-weight:800}
+.cta-box p{max-width:52ch;margin:18px auto 0;font-size:clamp(16px,1.8vw,19px);color:rgba(255,255,255,.88)}
+.cta-box .btn{margin-top:32px}
+
+/* ============ 14. Footer ============ */
+footer{border-top:1px solid var(--border);padding-block:56px 32px;background:#fff}
+.foot{display:grid;gap:36px}
+@media(min-width:800px){.foot{grid-template-columns:1.4fr 2fr}}
+.foot p{color:var(--text-2);font-size:14px;max-width:34ch;margin-top:14px}
+.foot-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+@media(min-width:560px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+.foot-cols h4{font-size:13px;margin-bottom:12px}
+.foot-cols li+li{margin-top:8px}
+.foot-cols a,.foot-cols button{font-size:14px;color:var(--text-2);transition:color .2s;text-align:left}
+.foot-cols a:hover,.foot-cols button:hover{color:var(--purple)}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:var(--text-2)}
+
+/* ============ 15. Dialog ============ */
+dialog{border:0;padding:0;border-radius:22px;max-width:min(440px,calc(100vw - 32px));width:100%;box-shadow:0 40px 100px rgba(23,21,43,.35);color:var(--text)}
+dialog::backdrop{background:rgba(23,21,43,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:dlg .35s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.dlg{padding:28px;text-align:left}
+.dlg h3{font-size:22px;letter-spacing:-.02em}
+.dlg p{color:var(--text-2);margin-top:8px;font-size:14.5px}
+.dlg form{margin-top:20px;display:grid;gap:12px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.dlg .demo{margin-top:14px;font-size:12.5px;background:#FEF3C7;color:#92400E;padding:8px 12px;border-radius:10px}
+
+/* ============ 16. Scroll reveal ============ */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.js .words span{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i)*40ms)}
+.js .words.in span{opacity:1;transform:none}
+.parallax{will-change:transform}
+
+/* ============ 17. Reduced motion / mobile ============ */
+@media(max-width:700px){.blob{filter:blur(50px)}.spark{display:none}.dash{animation:none}.dash-tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .reveal,.js .fade-up,.js .pop,.js .words span,.js .hero-title .line>span{opacity:1!important;transform:none!important}
+  .chart .line,.chart .line2{stroke-dashoffset:0}
+  .chart .area,.chart .pt{opacity:1}
+  .conn::before{transform:none}
+  .spark{display:none}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ SVG sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gmark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7047EB"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+  </defs>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 2v4M16 2v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-5.4A8 8 0 1121 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <!-- Platform glyphs (simplified, not official logos) -->
+  <symbol id="p-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="p-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></symbol>
+  <symbol id="p-in" viewBox="0 0 24 24"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.5 0 4.4 2.3 4.4 5.3V20h-4v-5.2c0-1.4-.1-2.8-1.8-2.8s-2.2 1.2-2.2 2.700V20h-4z" fill="currentColor"/></symbol>
+  <symbol id="p-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+  <symbol id="p-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="p-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5M14 3c.3 2.6 1.9 4.2 5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Orbity AI home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#gmark)"/><circle cx="16" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="8.5" r="2.6" fill="#fff"/><circle cx="16" cy="16" r="1.6" fill="#fff"/></svg>
+      Orbity<span class="grad-text">AI</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#agents">AI Agents</a>
+      <a href="#automations">Automations</a>
+      <a href="#features">Features</a>
+      <button type="button" data-demo="pricing">Pricing</button>
+    </nav>
+    <div class="nav-cta">
+      <button type="button" class="btn btn-sm btn-ghost" data-demo="signin">Sign in</button>
+      <button type="button" class="btn btn-sm btn-primary" data-demo="start">Get Started</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mmenu" aria-label="Mobile">
+  <a href="#product">Product</a>
+  <a href="#agents">AI Agents</a>
+  <a href="#automations">Automations</a>
+  <a href="#features">Features</a>
+  <button type="button" class="m-link" data-demo="pricing">Pricing</button>
+  <button type="button" class="m-link" data-demo="signin">Sign in</button>
+  <button type="button" class="btn btn-primary" data-demo="start">Get Started</button>
+</div>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-bg"></div>
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <span class="spark" style="left:12%;bottom:30%;animation-delay:0s"></span>
+    <span class="spark" style="left:28%;bottom:55%;animation-delay:2s"></span>
+    <span class="spark" style="left:46%;bottom:20%;animation-delay:4s"></span>
+    <span class="spark" style="left:63%;bottom:48%;animation-delay:1s"></span>
+    <span class="spark" style="left:78%;bottom:28%;animation-delay:3s"></span>
+    <span class="spark" style="left:90%;bottom:58%;animation-delay:5s"></span>
+  </div>
+
+  <div class="wrap" id="product">
+    <div class="hero-copy">
+      <div class="pill fade-up" style="--d:.05s"><b>New</b> Your AI Marketing Team. Always Working.</div>
+      <h1 class="hero-title" aria-label="Your Entire Marketing Team. Powered by AI.">
+        <span class="line" aria-hidden="true"><span>Your Entire Marketing Team.</span></span>
+        <span class="line" aria-hidden="true"><span class="grad-text">Powered by AI.</span></span>
+      </h1>
+      <p class="hero-sub fade-up" style="--d:.45s">Connect your social channels, deploy intelligent AI agents, and automate your digital marketing from one powerful workspace.</p>
+      <div class="hero-cta pop" style="--d:.65s">
+        <button type="button" class="btn btn-primary btn-lg" data-demo="start">Start Automating <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a href="#agents" class="btn btn-ghost btn-lg">Explore the Platform</a>
+      </div>
+      <p class="hero-trust fade-up" style="--d:.8s"><i></i> One workspace. Multiple AI agents. Endless possibilities.</p>
+    </div>
+
+    <!-- Dashboard preview -->
+    <div class="stage pop" style="--d:.9s" id="stage">
+      <div class="float f1" style="--fd:0s"><span class="fi" style="background:var(--grad)"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><div><b>Content Agent activated</b><small>Drafting 5 posts…</small></div></div>
+      <div class="float f2" style="--fd:1.2s"><span class="fi" style="background:var(--success)"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Post published</b><small>Demo · LinkedIn · just now</small></div></div>
+      <div class="float f3" style="--fd:2.2s"><span class="fi" style="background:var(--cyan)"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><b>+2,481 engagements</b><small>Sample metric</small></div></div>
+      <div class="float f4" style="--fd:.6s"><span class="fi" style="background:var(--indigo)"><svg aria-hidden="true"><use href="#i-link"/></svg></span><div><b>Workflow complete</b><small>5 of 5 steps done</small></div></div>
+
+      <div class="dash-tilt" id="tilt">
+        <div class="dash" role="img" aria-label="Preview of the Orbity AI dashboard with connected accounts, AI agents, scheduled content, analytics and recent activity. Contains sample data.">
+          <div class="dash-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">app.orbity.ai / workspace</span><span class="live"><span class="dot"></span> Agents live</span></div>
+          <div class="dash-body" aria-hidden="true">
+            <aside class="dash-side">
+              <h4>Channels <span style="text-transform:none;letter-spacing:0">(demo)</span></h4>
+              <div class="acct"><span class="ic" style="background:#E1306C"><svg><use href="#p-ig"/></svg></span>Instagram<small>●</small></div>
+              <div class="acct"><span class="ic" style="background:#1877F2"><svg><use href="#p-fb"/></svg></span>Facebook<small>●</small></div>
+              <div class="acct"><span class="ic" style="background:#0A66C2"><svg><use href="#p-in"/></svg></span>LinkedIn<small>●</small></div>
+              <div class="acct"><span class="ic" style="background:#FF0000"><svg><use href="#p-yt"/></svg></span>YouTube<small>●</small></div>
+              <div class="acct"><span class="ic" style="background:#111"><svg><use href="#p-x"/></svg></span>X<small>●</small></div>
+            </aside>
+            <div class="dash-main">
+              <div class="panel">
+                <h4>AI agents</h4>
+                <div class="mini-agents">
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-pen"/></svg></span><div><b>Content Creator</b><span><i class="dot"></i>Writing captions</span></div></div>
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-cal"/></svg></span><div><b>Social Manager</b><span><i class="dot"></i>Scheduling</span></div></div>
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-chart"/></svg></span><div><b>Analytics Agent</b><span><i class="dot"></i>Analyzing</span></div></div>
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-trend"/></svg></span><div><b>Growth Agent</b><span><i class="dot warn"></i>Awaiting review</span></div></div>
+                </div>
+              </div>
+              <div class="dash-row two">
+                <div class="panel">
+                  <h4>Campaign analytics · sample data</h4>
+                  <div class="kpis">
+                    <div class="kpi"><b>48.2K</b><span>Reach</span> <em>+12%</em></div>
+                    <div class="kpi"><b>6.4%</b><span>Engagement</span> <em>+0.8</em></div>
+                    <div class="kpi"><b>1,204</b><span>New followers</span> <em>+9%</em></div>
+                  </div>
+                  <svg class="spark-chart" viewBox="0 0 300 64" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs><path d="M0 50 C30 46 40 30 70 34 S120 52 150 30 210 14 240 20 280 6 300 8 V64 H0Z" fill="url(#sg)"/><path d="M0 50 C30 46 40 30 70 34 S120 52 150 30 210 14 240 20 280 6 300 8" fill="none" stroke="#7047EB" stroke-width="2.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="panel">
+                  <h4>Scheduled content</h4>
+                  <ul class="sched">
+                    <li><time>09:30</time>Product tips carousel<span class="st">Queued</span></li>
+                    <li><time>12:00</time>Founder story post<span class="st">Review</span></li>
+                    <li><time>17:45</time>Weekly recap video<span class="st">Queued</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="panel">
+                <h4>Recent AI activity</h4>
+                <ul class="feed" id="feed"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chips" aria-hidden="true">
+        <span class="chip"><span class="dot"></span>Content Agent activated</span>
+        <span class="chip"><span class="dot"></span>Post published (demo)</span>
+        <span class="chip"><span class="dot"></span>Workflow complete</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTEGRATIONS ============ -->
+<section class="integr" aria-labelledby="integ-h">
+  <div class="wrap">
+    <div class="head center reveal" style="margin:0">
+      <h2 class="h2" id="integ-h">Your entire social ecosystem. One intelligent workspace.</h2>
+    </div>
+    <ul class="plat-grid">
+      <li class="plat reveal" style="--d:.0s"><span class="logo" style="background:linear-gradient(45deg,#F9A03F,#E1306C,#7B3FE4)"><svg aria-hidden="true"><use href="#p-ig"/></svg></span><b>Instagram</b><span class="tag">Planned</span></li>
+      <li class="plat reveal" style="--d:.06s"><span class="logo" style="background:#1877F2"><svg aria-hidden="true"><use href="#p-fb"/></svg></span><b>Facebook</b><span class="tag">Planned</span></li>
+      <li class="plat reveal" style="--d:.12s"><span class="logo" style="background:#0A66C2"><svg aria-hidden="true"><use href="#p-in"/></svg></span><b>LinkedIn</b><span class="tag">Planned</span></li>
+      <li class="plat reveal" style="--d:.18s"><span class="logo" style="background:#FF0000"><svg aria-hidden="true"><use href="#p-yt"/></svg></span><b>YouTube</b><span class="tag">Planned</span></li>
+      <li class="plat reveal" style="--d:.24s"><span class="logo" style="background:#111"><svg aria-hidden="true"><use href="#p-x"/></svg></span><b>X</b><span class="tag">Planned</span></li>
+      <li class="plat reveal" style="--d:.30s"><span class="logo" style="background:#111"><svg aria-hidden="true"><use href="#p-tt"/></svg></span><b>TikTok</b><span class="tag">Planned</span></li>
+    </ul>
+    <p class="legend reveal">Platforms shown are planned integrations. None are confirmed as live. Icons are simplified illustrations, and trademarks belong to their owners.</p>
+  </div>
+</section>
+
+<!-- ============ PROBLEM / SOLUTION ============ -->
+<section class="alt" id="problem" aria-labelledby="prob-h">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow reveal"><i></i>The problem</span>
+      <h2 class="h2 words" id="prob-h" data-words>Stop managing marketing manually.</h2>
+      <ul class="pains">
+        <li class="reveal" style="--d:.05s"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Switching between multiple social platforms</li>
+        <li class="reveal" style="--d:.1s"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Spending hours creating content</li>
+        <li class="reveal" style="--d:.15s"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Manually scheduling posts</li>
+        <li class="reveal" style="--d:.2s"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Monitoring campaign performance</li>
+        <li class="reveal" style="--d:.25s"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Repeating the same marketing activities</li>
+      </ul>
+      <p class="transition-line reveal">Let AI handle the repetitive work. <span class="grad-text">You focus on growth.</span></p>
+    </div>
+    <div class="compare reveal">
+      <div class="cmp before">
+        <h3><span class="dot warn"></span> Before · manual</h3>
+        <div class="tabs-chaos" aria-hidden="true">
+          <span style="left:2%;top:4%;--r:-3deg;--d:0s;--c:#E1306C"><i></i>Instagram</span>
+          <span style="left:38%;top:0;--r:2deg;--d:.6s;--c:#1877F2"><i></i>Facebook</span>
+          <span style="left:8%;top:34%;--r:3deg;--d:1.2s;--c:#0A66C2"><i></i>LinkedIn</span>
+          <span style="left:44%;top:40%;--r:-2deg;--d:1.8s;--c:#F59E0B"><i></i>Spreadsheet</span>
+          <span style="left:4%;top:70%;--r:-2deg;--d:2.4s;--c:#EF4444"><i></i>Calendar</span>
+          <span style="left:40%;top:78%;--r:3deg;--d:3s;--c:#64617A"><i></i>Reports</span>
+        </div>
+        <div class="meter">Time on repetitive tasks<div class="bar"><i style="--w:86%"></i></div></div>
+      </div>
+      <div class="cmp after">
+        <h3><span class="dot"></span> After · with AI agents</h3>
+        <div class="hub" aria-hidden="true">
+          <div class="row"><span class="ai"><svg><use href="#i-pen"/></svg></span>Content drafted<svg class="ok"><use href="#i-check"/></svg></div>
+          <div class="row"><span class="ai"><svg><use href="#i-cal"/></svg></span>Posts scheduled<svg class="ok"><use href="#i-check"/></svg></div>
+          <div class="row"><span class="ai"><svg><use href="#i-chart"/></svg></span>Performance tracked<svg class="ok"><use href="#i-check"/></svg></div>
+          <div class="row"><span class="ai"><svg><use href="#i-eye"/></svg></span>You review &amp; approve<svg class="ok"><use href="#i-check"/></svg></div>
+        </div>
+        <div class="meter">Time on repetitive tasks<div class="bar"><i style="--w:24%"></i></div></div>
+        <p class="note" style="margin-top:10px">Illustrative comparison, not a measured result.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENTS ============ -->
+<section id="agents" aria-labelledby="ag-h">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow reveal"><i></i>AI Agent ecosystem</span>
+      <h2 class="h2 words" id="ag-h" data-words>Meet your new AI marketing team.</h2>
+      <p class="lead reveal">Six specialised agents that work together, coordinated around your goals.</p>
+    </div>
+    <div class="agents-layout">
+      <div class="agent-grid" id="agentGrid">
+        <button type="button" class="agent reveal" data-n="0"><div class="top"><span class="ai"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><span class="status"><i class="dot"></i>Active</span></div><h3>AI Content Creator</h3><p>Turns your brief into on-brand content.</p><ul><li>Creates captions and marketing content</li><li>Generates content ideas</li></ul></button>
+        <button type="button" class="agent reveal" data-n="1" style="--d:.06s"><div class="top"><span class="ai"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span class="status"><i class="dot"></i>Active</span></div><h3>Social Media Manager</h3><p>Keeps every channel organised and on schedule.</p><ul><li>Manages social media activities</li><li>Coordinates publishing schedules</li></ul></button>
+        <button type="button" class="agent reveal" data-n="2" style="--d:.12s"><div class="top"><span class="ai"><svg aria-hidden="true"><use href="#i-target"/></svg></span><span class="status"><i class="dot"></i>Active</span></div><h3>Campaign Strategist</h3><p>Plans campaigns around your objectives.</p><ul><li>Helps plan marketing campaigns</li><li>Suggests campaign improvements</li></ul></button>
+        <button type="button" class="agent reveal" data-n="3" style="--d:.18s"><div class="top"><span class="ai"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="status"><i class="dot"></i>Active</span></div><h3>Analytics Agent</h3><p>Makes performance data easy to act on.</p><ul><li>Analyzes campaign performance</li><li>Identifies engagement patterns</li></ul></button>
+        <button type="button" class="agent reveal" data-n="4" style="--d:.24s"><div class="top"><span class="ai"><svg aria-hidden="true"><use href="#i-trend"/></svg></span><span class="status"><i class="dot"></i>Active</span></div><h3>Growth Agent</h3><p>Looks for the next thing worth trying.</p><ul><li>Identifies opportunities</li><li>Suggests optimization strategies</li></ul></button>
+        <button type="button" class="agent reveal" data-n="5" style="--d:.3s"><div class="top"><span class="ai"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="status"><i class="dot"></i>Active</span></div><h3>Marketing Assistant</h3><p>Your single point of contact for the team.</p><ul><li>Understands user instructions</li><li>Coordinates marketing tasks</li></ul></button>
+      </div>
+      <div class="net reveal" aria-hidden="true" id="net">
+        <svg viewBox="0 0 400 400">
+          <defs><radialGradient id="gcore"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4F46E5"/></radialGradient></defs>
+          <circle class="ring" cx="200" cy="200" r="140"/><circle class="ring" cx="200" cy="200" r="80" stroke-dasharray="3 6"/>
+          <g id="netLinks"></g>
+          <g id="netNodes"></g>
+          <g class="core"><circle class="halo" cx="200" cy="200" r="42"/><circle cx="200" cy="200" r="32"/><text x="200" y="198">Your</text><text x="200" y="211">goal</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKFLOW ============ -->
+<section class="alt" id="automations" aria-labelledby="wf-h">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow reveal"><i></i>Agent orchestration</span>
+      <h2 class="h2 words" id="wf-h" data-words>Describe your goal. Let AI handle the workflow.</h2>
+      <p class="lead reveal">One request kicks off a chain of agents. You stay in control at the approval step.</p>
+    </div>
+    <div class="wf reveal">
+      <div class="wf-goal"><span class="si" style="color:var(--purple);width:22px;height:22px;flex:none"><svg style="width:22px;height:22px" aria-hidden="true"><use href="#i-user"/></svg></span><div class="prompt" id="prompt" aria-live="off"></div></div>
+      <ol class="steps" id="steps" style="list-style:none;margin:0;padding:0"></ol>
+      <div class="wf-log" id="wfLog" role="status" aria-live="polite"></div>
+      <div class="wf-ctl">
+        <button type="button" class="btn btn-primary btn-sm" id="wfRun">Run demo workflow</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="wfApprove" disabled>Approve content</button>
+      </div>
+      <p class="note" style="text-align:center;margin-top:12px">Interactive demo. Nothing is published.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENT STUDIO ============ -->
+<section id="features" aria-labelledby="cs-h">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow reveal"><i></i>Content Studio</span>
+      <h2 class="h2 words" id="cs-h" data-words>From ideas to campaigns. Faster with AI.</h2>
+      <p class="lead reveal">Try the studio below. Captions are pre-written samples and no AI service is called.</p>
+    </div>
+    <div class="studio reveal">
+      <div class="st-left">
+        <div>
+          <span class="lbl" id="platLbl">Platform</span>
+          <div class="seg" role="group" aria-labelledby="platLbl" id="platSeg">
+            <button type="button" aria-pressed="true" data-p="instagram"><svg aria-hidden="true"><use href="#p-ig"/></svg>Instagram</button>
+            <button type="button" aria-pressed="false" data-p="linkedin"><svg aria-hidden="true"><use href="#p-in"/></svg>LinkedIn</button>
+            <button type="button" aria-pressed="false" data-p="x"><svg aria-hidden="true"><use href="#p-x"/></svg>X</button>
+          </div>
+        </div>
+        <div>
+          <label class="lbl" for="brief">Your brief</label>
+          <input id="brief" class="field" value="Launching a new productivity app for remote teams" autocomplete="off">
+        </div>
+        <div>
+          <span class="lbl">Content ideas</span>
+          <div class="ideas" id="ideas"></div>
+        </div>
+        <div>
+          <label class="lbl" for="caption">AI caption</label>
+          <textarea id="caption" class="field"></textarea>
+          <div class="gen-row" style="margin-top:10px">
+            <button type="button" class="btn btn-primary btn-sm" id="gen"><svg aria-hidden="true"><use href="#i-spark"/></svg>Generate caption</button>
+            <span class="note" id="genNote">Sample output</span>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Hashtag suggestions</span>
+          <div class="hashtags" id="tags"></div>
+        </div>
+      </div>
+      <div class="st-right">
+        <span class="lbl" style="margin:0">Post preview</span>
+        <div class="preview" id="preview" data-p="instagram">
+          <div class="pv-head"><span class="pv-av"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><div><b>Your Brand</b><small id="pvSub">Sponsored · Instagram</small></div><span class="pv-plat" id="pvPlat" style="background:#E1306C"><svg aria-hidden="true"><use href="#p-ig"/></svg></span></div>
+          <div class="pv-img" role="img" aria-label="Generated image placeholder"><span id="pvImg">Work better, together.</span></div>
+          <div class="pv-body" id="pvBody"></div>
+          <div class="pv-actions" aria-hidden="true"><span>1.2K likes</span><span>48 comments</span><span>Share</span></div>
+        </div>
+        <div>
+          <span class="lbl">Schedule</span>
+          <div class="sched-box">
+            <input type="date" class="field" id="sdate" aria-label="Date">
+            <input type="time" class="field" id="stime" aria-label="Time" value="10:00">
+            <button type="button" class="btn btn-primary btn-sm" id="schedBtn">Schedule (demo)</button>
+          </div>
+          <p class="note" style="margin-top:8px">Demo only. No post is created or sent to any network.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYTICS ============ -->
+<section class="alt" id="analytics" aria-labelledby="an-h">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow reveal"><i></i>Analytics &amp; insights</span>
+      <h2 class="h2 words" id="an-h" data-words>Know what's working. Improve what matters.</h2>
+    </div>
+    <div class="an reveal" id="an">
+      <div class="an-top">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Campaign overview</b><span class="tag sample">Sample data</span></div>
+        <div class="seg" role="group" aria-label="Date range" id="rangeSeg">
+          <button type="button" aria-pressed="true" data-r="7">7 days</button>
+          <button type="button" aria-pressed="false" data-r="30">30 days</button>
+          <button type="button" aria-pressed="false" data-r="90">90 days</button>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>Audience reach</span><b data-m="reach">0</b><em data-d="reach"></em></div>
+        <div class="metric"><span>Impressions</span><b data-m="imp">0</b><em data-d="imp"></em></div>
+        <div class="metric"><span>Engagement rate</span><b data-m="eng">0</b><em data-d="eng"></em></div>
+        <div class="metric"><span>Follower growth</span><b data-m="fol">0</b><em data-d="fol"></em></div>
+      </div>
+      <div class="an-grid">
+        <div class="chart-card">
+          <h3>Engagement trend</h3>
+          <svg class="chart" id="chart" viewBox="0 0 600 260" role="img" aria-label="Line chart of sample engagement and reach trend over the selected range"></svg>
+          <div class="legend-i"><span><i style="background:var(--purple)"></i>Engagement</span><span><i style="background:var(--cyan)"></i>Reach</span></div>
+        </div>
+        <div class="chart-card">
+          <h3>Campaign performance</h3>
+          <div class="camp" id="camp"></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">All figures are generated sample data for demonstration. They are not results from real customers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow reveal"><i></i>How it works</span>
+      <h2 class="h2 words" id="how-h" data-words>Up and running in three steps.</h2>
+    </div>
+    <div class="how">
+      <svg class="how-line" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="1" x2="100" y2="1" vector-effect="non-scaling-stroke"/></svg>
+      <article class="how-step reveal"><div class="num">01</div><h3>Connect Your Accounts</h3><p>Connect your supported social media channels.</p><div class="mini" aria-hidden="true"><span style="background:#E1306C"><svg><use href="#p-ig"/></svg></span><span style="background:#0A66C2"><svg><use href="#p-in"/></svg></span><span style="background:#111"><svg><use href="#p-x"/></svg></span></div></article>
+      <article class="how-step reveal" style="--d:.12s"><div class="num">02</div><h3>Activate Your AI Agents</h3><p>Choose your agents and define your marketing objectives.</p><div class="mini" aria-hidden="true"><span style="background:var(--purple)"><svg><use href="#i-pen"/></svg></span><span style="background:var(--indigo)"><svg><use href="#i-target"/></svg></span><span style="background:var(--violet)"><svg><use href="#i-chart"/></svg></span></div></article>
+      <article class="how-step reveal" style="--d:.24s"><div class="num">03</div><h3>Automate Your Growth</h3><p>Review, approve and monitor your marketing activities.</p><div class="mini" aria-hidden="true"><span style="background:var(--success)"><svg><use href="#i-check"/></svg></span><span style="background:var(--cyan)"><svg><use href="#i-trend"/></svg></span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+      <h2>Your next marketing move starts with AI.</h2>
+      <p>Bring your marketing channels, content and intelligent agents together in one workspace.</p>
+      <button type="button" class="btn btn-white btn-lg" data-demo="start">Start Your AI Marketing Journey <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#gmark)"/><circle cx="16" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="24" cy="8.5" r="2.6" fill="#fff"/><circle cx="16" cy="16" r="1.6" fill="#fff"/></svg>Orbity<span class="grad-text">AI</span></a>
+        <p>Your AI Marketing Team. Always Working.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Product</h4><ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#agents">AI Agents</a></li>
+          <li><a href="#problem">Integrations</a></li>
+          <li><button type="button" data-demo="pricing">Pricing</button></li>
+        </ul></div>
+        <div><h4>Resources</h4><ul>
+          <li><button type="button" data-demo="docs">Documentation</button></li>
+          <li><button type="button" data-demo="contact">Contact</button></li>
+        </ul></div>
+        <div><h4>Legal</h4><ul>
+          <li><button type="button" data-demo="privacy">Privacy Policy</button></li>
+          <li><button type="button" data-demo="terms">Terms and Conditions</button></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2025</span> Orbity AI. All rights reserved.</span><span>Product preview. Sample data is used for demonstration.</span></div>
+  </div>
+</footer>
+
+<!-- ============ Dialog & toast ============ -->
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg">
+    <h3 id="dlgT"></h3>
+    <p id="dlgP"></p>
+    <form id="dlgForm" method="dialog" novalidate>
+      <div id="dlgFields"></div>
+      <div class="row">
+        <button type="button" class="btn btn-ghost btn-sm" id="dlgClose">Close</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="dlgOk">Continue</button>
+      </div>
+    </form>
+    <div class="demo">Demo placeholder: this page has no backend. Nothing is saved or sent.</div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var small=window.matchMedia('(max-width:700px)').matches;
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function use(id){return '<svg aria-hidden="true"><use href="#'+id+'"/></svg>'}
+var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},3200)}
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- Nav ---------- */
+var nav=$('#nav'),burger=$('#burger'),mm=$('#mmenu');
+function onScroll(){nav.classList.toggle('scrolled',window.scrollY>12)}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+function setMenu(o){burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');mm.classList.toggle('open',o)}
+burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
+$$('a,button',mm).forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>=960)setMenu(false)});
+// active link
+var links=$$('.nav-links a');
+var secs=links.map(function(a){return $(a.getAttribute('href'))}).filter(Boolean);
+if('IntersectionObserver' in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){spy.observe(s)});
+  var top=$('#top');new IntersectionObserver(function(es){if(es[0].isIntersecting&&window.scrollY<200)links.forEach(function(a){a.classList.remove('active')})},{threshold:.6}).observe(top);
+}
+
+/* ---------- Hero: headline + feed ---------- */
+var feedItems=[
+ ['Content Creator drafted 3 captions','for the spring launch'],
+ ['Social Manager queued a post','Tomorrow 09:30 (demo)'],
+ ['Analytics Agent found a pattern','Short videos get more saves'],
+ ['Growth Agent suggested a test','Try a carousel on Thursday'],
+ ['Campaign Strategist updated the plan','Week 2 priorities'],
+ ['Marketing Assistant needs approval','1 post waiting for review']
+];
+var feed=$('#feed'),fi=0;
+function addFeed(){var d=feedItems[fi++%feedItems.length];var li=document.createElement('li');li.innerHTML='<span class="dot"></span><div>'+d[0]+'<small>'+d[1]+'</small></div>';feed.insertBefore(li,feed.firstChild);while(feed.children.length>5)feed.removeChild(feed.lastChild)}
+for(var k=0;k<4;k++)addFeed();
+if(!reduce)setInterval(function(){if(!document.hidden)addFeed()},3200);
+
+/* ---------- Hero: 3D tilt ---------- */
+var stage=$('#stage'),tilt=$('#tilt');
+if(!reduce&&!small&&window.matchMedia('(hover:hover)').matches){
+  stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.setProperty('--ry',(x*7).toFixed(2)+'deg');tilt.style.setProperty('--rx',(6-y*6).toFixed(2)+'deg')});
+  stage.addEventListener('pointerleave',function(){tilt.style.setProperty('--ry','0deg');tilt.style.setProperty('--rx','6deg')});
+}
+// slight scroll parallax of hero blobs
+var blobs=$$('.blob');
+if(!reduce&&!small){var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=Math.min(window.scrollY,900);blobs.forEach(function(b,i){b.style.translate='0 '+(y*(.08+i*.04)).toFixed(1)+'px'});tick=false})},{passive:true})}
+
+/* ---------- Reveal ---------- */
+$$('[data-words]').forEach(function(h){var t=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',t.join(' '));h.innerHTML=t.map(function(w,i){return '<span aria-hidden="true" style="--i:'+i+'">'+w+'</span> '}).join('')});
+var io;
+if('IntersectionObserver' in window){
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.dispatchEvent(new Event('revealed'))}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  $$('.reveal,.words').forEach(function(n){io.observe(n)});
+}else{$$('.reveal,.words').forEach(function(n){n.classList.add('in');n.dispatchEvent(new Event('revealed'))})}
+
+/* ---------- Agent network ---------- */
+var agents=[
+ {n:'Content',i:'i-pen'},{n:'Social',i:'i-cal'},{n:'Strategy',i:'i-target'},
+ {n:'Analytics',i:'i-chart'},{n:'Growth',i:'i-trend'},{n:'Assistant',i:'i-chat'}];
+var gl=$('#netLinks'),gn=$('#netNodes'),nodes=[],lines=[];
+agents.forEach(function(a,i){
+  var ang=(-90+i*60)*Math.PI/180,x=200+140*Math.cos(ang),y=200+140*Math.sin(ang);
+  var path='M200 200 L'+x.toFixed(1)+' '+y.toFixed(1);
+  lines.push(el('path',{d:path,class:'link'},gl));
+  var g=el('g',{class:'node'},gn);
+  el('circle',{class:'pulse',cx:x,cy:y,r:26},g);
+  el('circle',{class:'c',cx:x,cy:y,r:26},g);
+  var ic=el('use',{href:'#'+a.i,x:x-10,y:y-10,width:20,height:20,color:'#7047EB'},g);
+  var t=el('text',{x:x,y:y+(y<200?-36:42)},g);t.textContent=a.n;
+  nodes.push(g);
+  // moving packet
+  if(!reduce){var p=el('circle',{r:3,class:'packet'},gl);var an=el('animateMotion',{dur:(3+i*.45)+'s',repeatCount:'indefinite',path:path,begin:(i*.5)+'s'},p)}
+  // ring link between neighbours
+});
+for(var j=0;j<6;j++){var a1=(-90+j*60)*Math.PI/180,a2=(-90+((j+1)%6)*60)*Math.PI/180;el('path',{d:'M'+(200+140*Math.cos(a1)).toFixed(1)+' '+(200+140*Math.sin(a1)).toFixed(1)+' L'+(200+140*Math.cos(a2)).toFixed(1)+' '+(200+140*Math.sin(a2)).toFixed(1),class:'link',style:'opacity:.2'},gl)}
+function hl(n,on){if(nodes[n]){nodes[n].classList.toggle('hl',on);lines[n].classList.toggle('hl',on)}}
+var cards=$$('.agent');
+cards.forEach(function(c){
+  var n=+c.dataset.n;
+  c.addEventListener('mouseenter',function(){hl(n,true)});c.addEventListener('mouseleave',function(){hl(n,false)});
+  c.addEventListener('focus',function(){hl(n,true)});c.addEventListener('blur',function(){hl(n,false)});
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  c.addEventListener('click',function(){toast('Demo: '+c.querySelector('h3').textContent+' is shown as active for illustration.')});
+});
+// auto-cycle highlight when nobody is interacting
+var cyc=0,cycT;
+function startCycle(){if(reduce||cycT)return;cycT=setInterval(function(){hl(cyc%6,false);cyc++;hl(cyc%6,true);cards.forEach(function(c,i){c.classList.toggle('on',i===cyc%6)})},2400)}
+function stopCycle(){clearInterval(cycT);cycT=null;cards.forEach(function(c){c.classList.remove('on')});nodes.forEach(function(n,i){hl(i,false)})}
+var agWrap=$('#agentGrid');agWrap.addEventListener('mouseenter',stopCycle);agWrap.addEventListener('focusin',stopCycle);agWrap.addEventListener('mouseleave',startCycle);
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?startCycle():stopCycle()},{threshold:.3}).observe($('#net'));
+
+/* ---------- Workflow ---------- */
+var wfSteps=[
+ {t:'User request',i:'i-user',s:'Goal received',log:'Request received: “Promote our spring launch across all channels.”'},
+ {t:'AI Marketing Strategist',i:'i-target',s:'Planning campaign',log:'Strategist outlined a 2-week campaign with 3 content themes.'},
+ {t:'Content Creation Agent',i:'i-pen',s:'Drafting content',log:'Content agent drafted captions and post ideas for each channel.'},
+ {t:'Review / Approval',i:'i-eye',s:'Waiting for you',log:'Waiting for your approval. Press “Approve content” to continue.',gate:true},
+ {t:'Publishing workflow',i:'i-send',s:'Scheduling posts',log:'Publishing workflow scheduled the approved posts (demo only).'},
+ {t:'Analytics Agent',i:'i-chart',s:'Tracking results',log:'Analytics agent is now tracking performance. Workflow complete.'}
+];
+var stepsEl=$('#steps'),stepNodes=[],connNodes=[];
+wfSteps.forEach(function(s,i){
+  var li=document.createElement('li');li.className='step';
+  li.innerHTML='<div class="step-card" tabindex="0" role="button" aria-label="'+s.t+'"><span class="si">'+use(s.i)+'</span><div><b>'+s.t+'</b><small><span class="stxt">Idle</span></small></div><span class="check">'+use('i-check')+'</span></div>';
+  stepsEl.appendChild(li);stepNodes.push(li);
+  if(i<wfSteps.length-1){var c=document.createElement('li');c.className='conn';c.setAttribute('aria-hidden','true');stepsEl.appendChild(c);connNodes.push(c)}
+  var card=li.firstChild;
+  function show(){$('#wfLog').textContent=s.log}
+  card.addEventListener('click',show);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
+});
+var goalText='Promote our spring launch across all channels',pi=0,pTimer;
+var promptEl=$('#prompt');
+function typePrompt(){clearInterval(pTimer);if(reduce){promptEl.textContent=goalText;return}pi=0;promptEl.innerHTML='<span id="pt"></span><span class="caret"></span>';pTimer=setInterval(function(){pi++;$('#pt').textContent=goalText.slice(0,pi);if(pi>=goalText.length)clearInterval(pTimer)},38)}
+var cur=-1,running=false,wfT=[],approveCb=null;
+function setState(i,st){var n=stepNodes[i];n.classList.toggle('active',st==='active');n.classList.toggle('done',st==='done');$('.stxt',n).textContent=st==='done'?'Completed':st==='active'?wfSteps[i].s:'Idle'}
+function resetWf(){wfT.forEach(clearTimeout);wfT=[];stepNodes.forEach(function(_,i){setState(i,'idle')});connNodes.forEach(function(c){c.classList.remove('on')});cur=-1;$('#wfApprove').disabled=true;approveCb=null}
+function advance(i){
+  if(i>=wfSteps.length){running=false;$('#wfRun').textContent='Run again';$('#wfRun').disabled=false;return}
+  cur=i;setState(i,'active');$('#wfLog').textContent=wfSteps[i].log;if(i>0)connNodes[i-1].classList.add('on');
+  if(wfSteps[i].gate){$('#wfApprove').disabled=false;approveCb=function(){$('#wfApprove').disabled=true;setState(i,'done');wfT.push(setTimeout(function(){advance(i+1)},600))};return}
+  wfT.push(setTimeout(function(){setState(i,'done');wfT.push(setTimeout(function(){advance(i+1)},500))},reduce?300:1500));
+}
+function runWf(){resetWf();running=true;$('#wfRun').disabled=true;typePrompt();wfT.push(setTimeout(function(){advance(0)},reduce?0:1900))}
+$('#wfRun').addEventListener('click',runWf);
+$('#wfApprove').addEventListener('click',function(){if(approveCb)approveCb()});
+$('.wf').addEventListener('revealed',function(){runWf()});
+
+/* ---------- Content studio ---------- */
+var P={
+ instagram:{c:'#E1306C',i:'p-ig',sub:'Sponsored · Instagram',img:'Work better, together.',
+  cap:['Meet the app that gives remote teams their focus back. One place for tasks, notes and check-ins, so your day starts with clarity.','Less switching, more doing. Our new productivity app is built for teams who work from anywhere.','Your team is spread out. Your work shouldn’t be. Say hello to calmer, clearer collaboration.']},
+ linkedin:{c:'#0A66C2',i:'p-in',sub:'Promoted · LinkedIn',img:'Productivity for remote teams',
+  cap:['Remote teams lose hours each week to context switching. We built a single workspace for tasks, notes and async updates.\n\nWe’d value your feedback on what makes distributed work easier.','Today we’re launching a productivity app designed for distributed teams. Here’s what we learned while building it.','How do you keep a remote team aligned without more meetings? Our answer starts with a shared, simple workspace.']},
+ x:{c:'#111111',i:'p-x',sub:'@yourbrand · X',img:'Launch day',
+  cap:['New: a productivity app built for remote teams. Tasks, notes and check-ins in one place.','Remote work doesn’t need more tabs. It needs one clear place to work. Launching today.','Shipped: calmer collaboration for distributed teams.']}
+};
+var ideas=['Behind-the-scenes: how the app was built','3 tips to run a better async stand-up','Customer question of the week (Q&A)','Before / after: a day without tab switching'];
+var tagSets={instagram:['#RemoteWork','#Productivity','#TeamCollaboration','#StartupLife','#WorkSmarter'],linkedin:['#FutureOfWork','#RemoteTeams','#ProductManagement','#Productivity'],x:['#RemoteWork','#BuildInPublic','#Productivity']};
+var plat='instagram',ci=0,selTags=[];
+var cap=$('#caption');
+function renderTags(){var w=$('#tags');w.innerHTML='';tagSets[plat].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',function(){if(cap.value.indexOf(t)===-1){cap.value=cap.value.replace(/\s+$/,'')+(cap.value?' ':'')+t;updatePreview()}});w.appendChild(b)})}
+function updatePreview(){
+  var d=P[plat],pv=$('#preview');pv.dataset.p=plat;$('#pvPlat').style.background=d.c;$('#pvPlat').innerHTML=use(d.i);$('#pvSub').textContent=d.sub;
+  var txt=cap.value,m=txt.match(/(#\w+\s*)+$/),body=$('#pvBody');body.textContent='';
+  if(m){body.appendChild(document.createTextNode(txt.slice(0,m.index)));var s=document.createElement('span');s.className='tags';s.textContent=m[0];body.appendChild(s)}else body.textContent=txt;
+}
+function setCaption(t){cap.value=t;updatePreview()}
+function genCaption(){var btn=$('#gen'),note=$('#genNote');btn.disabled=true;note.textContent='Generating…';
+  setTimeout(function(){ci=(ci+1)%P[plat].cap.length;var brief=$('#brief').value.trim();setCaption(P[plat].cap[ci]);note.textContent='Sample output'+(brief?' (brief not sent anywhere)':'');btn.disabled=false},reduce?0:700)}
+$('#gen').addEventListener('click',genCaption);
+cap.addEventListener('input',updatePreview);
+$$('#platSeg button').forEach(function(b){b.addEventListener('click',function(){$$('#platSeg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});plat=b.dataset.p;ci=0;$('#pvImg').textContent=P[plat].img;setCaption(P[plat].cap[0]);renderTags()})});
+ideas.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='idea';b.textContent=t;b.addEventListener('click',function(){$('#brief').value=t;$('#pvImg').textContent=t.length>30?t.slice(0,28)+'…':t;toast('Idea added to your brief.')});$('#ideas').appendChild(b)});
+var dt=new Date();dt.setDate(dt.getDate()+1);$('#sdate').value=dt.toISOString().slice(0,10);
+$('#schedBtn').addEventListener('click',function(){var d=$('#sdate').value,t=$('#stime').value;if(!d||!t){toast('Pick a date and time first.');return}toast('Demo: post would be scheduled for '+d+' at '+t+'. Nothing was sent.')});
+setCaption(P.instagram.cap[0]);renderTags();
+
+/* ---------- Analytics ---------- */
+var DATA={
+ 7:{reach:48200,imp:132400,eng:6.4,fol:1204,d:['+12%','+9%','+0.8 pts','+9%'],e:[32,38,35,46,52,49,64],r:[40,44,47,52,50,58,66],lab:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']},
+ 30:{reach:198500,imp:571900,eng:5.9,fol:4630,d:['+18%','+14%','+0.5 pts','+16%'],e:[28,34,31,40,38,47,45,52,50,58,56,63],r:[35,38,44,42,50,54,52,60,58,66,70,74],lab:['W1','','W2','','W3','','W4','','','','','']},
+ 90:{reach:612300,imp:1738000,eng:5.4,fol:12480,d:['+27%','+22%','+0.3 pts','+24%'],e:[22,26,30,28,35,40,38,46,50,55,58,66],r:[28,30,36,40,44,48,55,58,64,68,74,82],lab:['Jan','','','Feb','','','Mar','','','Apr','','']}
+};
+var camps={7:[['Spring launch',82],['Weekly tips series',64],['Founder stories',47],['Product updates',38]],30:[['Spring launch',74],['Weekly tips series',69],['Founder stories',55],['Product updates',41]],90:[['Spring launch',68],['Weekly tips series',72],['Founder stories',58],['Product updates',46]]};
+function fmt(n,dec){if(dec)return n.toFixed(1)+'%';if(n>=1e6)return (n/1e6).toFixed(2)+'M';if(n>=1e4)return (n/1e3).toFixed(1)+'K';return Math.round(n).toLocaleString('en-US')}
+function countTo(node,to,dec,dur){if(reduce){node.textContent=fmt(to,dec);return}var s=performance.now(),from=0;(function f(t){var p=Math.min((t-s)/dur,1),e=1-Math.pow(1-p,3);node.textContent=fmt(from+(to-from)*e,dec);if(p<1)requestAnimationFrame(f)})(s)}
+function path(arr,w,h,pad){var mx=100,st=(w-pad*2)/(arr.length-1);return arr.map(function(v,i){return [pad+i*st,h-pad-(v/mx)*(h-pad*2)]})}
+function smooth(pts){var d='M'+pts[0][0]+' '+pts[0][1];for(var i=1;i<pts.length;i++){var p=pts[i-1],c=pts[i],mx=(p[0]+c[0])/2;d+=' C'+mx+' '+p[1]+' '+mx+' '+c[1]+' '+c[0]+' '+c[1]}return d}
+function drawChart(r,animate){
+  var d=DATA[r],svg=$('#chart');svg.classList.remove('drawn');svg.innerHTML='';
+  var W=600,H=260;
+  var defs=el('defs',{},svg);
+  var g1=el('linearGradient',{id:'gline',x1:0,x2:1,y1:0,y2:0},defs);el('stop',{offset:0,'stop-color':'#7047EB'},g1);el('stop',{offset:1,'stop-color':'#4F46E5'},g1);
+  var g2=el('linearGradient',{id:'garea',x1:0,x2:0,y1:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#8B5CF6','stop-opacity':.28},g2);el('stop',{offset:1,'stop-color':'#8B5CF6','stop-opacity':0},g2);
+  for(var i=0;i<5;i++){var y=20+i*55;el('line',{x1:30,x2:W-10,y1:y,y2:y,class:'gridl'},svg)}
+  var pe=path(d.e,W,H-20,30),pr=path(d.r,W,H-20,30);
+  pe.forEach(function(p){p[0]=p[0];p[1]=p[1]});
+  var dE=smooth(pe),dR=smooth(pr);
+  el('path',{d:dE+' L'+pe[pe.length-1][0]+' '+(H-40)+' L'+pe[0][0]+' '+(H-40)+'Z',class:'area'},svg);
+  el('path',{d:dR,class:'line2',pathLength:1},svg);
+  el('path',{d:dE,class:'line',pathLength:1},svg);
+  var last=pe[pe.length-1];el('circle',{cx:last[0],cy:last[1],r:5,class:'pt'},svg);
+  d.lab.forEach(function(l,i){if(!l)return;var x=30+i*((W-60)/(d.lab.length-1));var t=el('text',{x:x,y:H-6,class:'axis','text-anchor':'middle'},svg);t.textContent=l});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){svg.classList.add('drawn')})});
+  // metrics
+  var keys=['reach','imp','eng','fol'];
+  keys.forEach(function(k,i){var n=$('[data-m="'+k+'"]'),dd=$('[data-d="'+k+'"]');countTo(n,d[k],k==='eng',1400);dd.textContent=d.d[i]+' vs previous period'});
+  // campaigns
+  var c=$('#camp');c.innerHTML='';camps[r].forEach(function(x){var row=document.createElement('div');row.innerHTML='<div class="top"><span>'+x[0]+'</span><span>'+x[1]+'%</span></div><div class="bar"><i style="width:0"></i></div>';c.appendChild(row);requestAnimationFrame(function(){requestAnimationFrame(function(){$('i',row).style.width=x[1]+'%'})})});
+}
+var anDone=false;
+$('#an').addEventListener('revealed',function(){anDone=true;drawChart(7)});
+if(reduce||!('IntersectionObserver' in window)){drawChart(7)}
+$$('#rangeSeg button').forEach(function(b){b.addEventListener('click',function(){$$('#rangeSeg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawChart(b.dataset.r)})});
+
+/* ---------- Demo dialog ---------- */
+var dlg=$('#dlg'),F=$('#dlgFields');
+var DEMO={
+ start:{t:'Start automating',p:'Sign-up is not live yet. Leave an email to preview how the waitlist step would look.',f:'email',ok:'Join waitlist (demo)'},
+ signin:{t:'Sign in',p:'Authentication is not connected in this preview.',f:'signin',ok:'Sign in (demo)'},
+ pricing:{t:'Pricing',p:'Pricing has not been announced. No plans or prices are published yet.',f:'',ok:'Notify me (demo)'},
+ docs:{t:'Documentation',p:'Documentation is not published yet.',f:'',ok:'OK'},
+ contact:{t:'Contact',p:'No contact channel is connected in this preview.',f:'',ok:'OK'},
+ privacy:{t:'Privacy Policy',p:'The Privacy Policy will be published before launch.',f:'',ok:'OK'},
+ terms:{t:'Terms and Conditions',p:'The Terms and Conditions will be published before launch.',f:'',ok:'OK'}
+};
+var curDemo='start',opener=null;
+function openDemo(k,from){var d=DEMO[k];curDemo=k;opener=from;$('#dlgT').textContent=d.t;$('#dlgP').textContent=d.p;$('#dlgOk').textContent=d.ok;
+  F.innerHTML=d.f==='email'||k==='pricing'?'<label class="lbl" for="dEmail">Email</label><input class="field" id="dEmail" type="email" placeholder="you@company.com" autocomplete="email">':d.f==='signin'?'<label class="lbl" for="dEmail">Email</label><input class="field" id="dEmail" type="email" placeholder="you@company.com" autocomplete="email"><label class="lbl" for="dPw" style="margin-top:10px">Password</label><input class="field" id="dPw" type="password" placeholder="••••••••" autocomplete="current-password">':'';
+  dlg.showModal();var f=$('input',F);if(f)f.focus()}
+$$('[data-demo]').forEach(function(b){b.addEventListener('click',function(){openDemo(b.dataset.demo,b)})});
+$('#dlgClose').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',function(){if(opener&&opener.focus)opener.focus()});
+$('#dlgForm').addEventListener('submit',function(e){e.preventDefault();var em=$('#dEmail');
+  if(em){if(!em.value||!/^\S+@\S+\.\S+$/.test(em.value)){em.focus();em.setAttribute('aria-invalid','true');toast('Enter a valid email address.');return}}
+  dlg.close();toast(curDemo==='start'||curDemo==='pricing'?'Demo only: nothing was saved. Thanks for trying the preview.':'Demo only: no action was taken.')});
+})();
+</script>
+</body>
+</html>
