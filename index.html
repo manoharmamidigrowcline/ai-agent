@@ -461,6 +461,30 @@ dialog[open]{animation:dlg .35s var(--ease)}
 .js .words.in span{opacity:1;transform:none}
 .parallax{will-change:transform}
 
+/* ---- Hero upgrades (GSAP-driven) ---- */
+.stage{isolation:isolate}
+.stage::before{content:"";position:absolute;left:50%;top:50%;width:80%;height:75%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(139,92,246,.30),transparent);filter:blur(40px);z-index:-1;animation:glow 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{to{opacity:.55;transform:translate(-50%,-50%) scale(1.15)}}
+.spot{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.16),transparent);opacity:0;will-change:transform}
+.hero-title .grad-text{background-size:220% 100%;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{from{background-position:0% 50%}to{background-position:100% 50%}}
+.mini-agent em{font-style:normal}
+.mini-agent .prog{display:block;height:3px;border-radius:3px;background:var(--lavender);margin-top:6px;overflow:hidden}
+.mini-agent .prog u{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(.3);text-decoration:none}
+.mini-agent>div{min-width:0;flex:1}
+.acct small.pending{color:var(--text-2)}
+.sched .st{transition:background-color .3s,color .3s}
+.sched .st.ok{background:#DCFCE7;color:#15803D}
+.sched .st.warn{background:#FEF3C7;color:#92400E}
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:6;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(23,21,43,.3))}
+.cursor svg{width:22px;height:22px}
+.cursor .ripple{position:absolute;left:-8px;top:-8px;width:28px;height:28px;border-radius:50%;background:rgba(112,71,235,.35);opacity:0}
+html.gsap .fade-up,html.gsap .pop,html.gsap .hero-title .line>span,html.gsap .dash,html.gsap .float{animation:none}
+html.gsap .fade-up,html.gsap .pop{opacity:1;transform:none}
+html.gsap .hero-title .line>span{transform:none}
+html.gsap .float{will-change:transform}
+@media(prefers-reduced-motion:reduce){.stage::before,.hero-title .grad-text{animation:none}}
+
 /* ============ 17. Reduced motion / mobile ============ */
 @media(max-width:700px){.blob{filter:blur(50px)}.spark{display:none}.dash{animation:none}.dash-tilt{transform:none!important}}
 @media(prefers-reduced-motion:reduce){
@@ -542,7 +566,7 @@ dialog[open]{animation:dlg .35s var(--ease)}
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
-    <div class="grid-bg"></div>
+    <div class="grid-bg"></div><div class="spot" id="spot"></div>
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
     <span class="spark" style="left:12%;bottom:30%;animation-delay:0s"></span>
     <span class="spark" style="left:28%;bottom:55%;animation-delay:2s"></span>
@@ -569,48 +593,49 @@ dialog[open]{animation:dlg .35s var(--ease)}
 
     <!-- Dashboard preview -->
     <div class="stage pop" style="--d:.9s" id="stage">
-      <div class="float f1" style="--fd:0s"><span class="fi" style="background:var(--grad)"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><div><b>Content Agent activated</b><small>Drafting 5 posts…</small></div></div>
+      <div class="float f1" style="--fd:0s"><span class="fi" style="background:var(--grad)"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><div><b>Content Agent activated</b><small id="f1s">Drafting 5 posts…</small></div></div>
       <div class="float f2" style="--fd:1.2s"><span class="fi" style="background:var(--success)"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Post published</b><small>Demo · LinkedIn · just now</small></div></div>
-      <div class="float f3" style="--fd:2.2s"><span class="fi" style="background:var(--cyan)"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><b>+2,481 engagements</b><small>Sample metric</small></div></div>
-      <div class="float f4" style="--fd:.6s"><span class="fi" style="background:var(--indigo)"><svg aria-hidden="true"><use href="#i-link"/></svg></span><div><b>Workflow complete</b><small>5 of 5 steps done</small></div></div>
+      <div class="float f3" style="--fd:2.2s"><span class="fi" style="background:var(--cyan)"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><b id="f3n">+2,481 engagements</b><small>Sample metric</small></div></div>
+      <div class="float f4" style="--fd:.6s"><span class="fi" style="background:var(--indigo)"><svg aria-hidden="true"><use href="#i-link"/></svg></span><div><b id="f4t">Workflow complete</b><small id="f4s">5 of 5 steps done</small></div></div>
 
       <div class="dash-tilt" id="tilt">
         <div class="dash" role="img" aria-label="Preview of the Orbity AI dashboard with connected accounts, AI agents, scheduled content, analytics and recent activity. Contains sample data.">
           <div class="dash-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">app.orbity.ai / workspace</span><span class="live"><span class="dot"></span> Agents live</span></div>
+          <div class="cursor" id="fakeCursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z" fill="#17152B" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="ripple"></span></div>
           <div class="dash-body" aria-hidden="true">
             <aside class="dash-side">
               <h4>Channels <span style="text-transform:none;letter-spacing:0">(demo)</span></h4>
-              <div class="acct"><span class="ic" style="background:#E1306C"><svg><use href="#p-ig"/></svg></span>Instagram<small>●</small></div>
-              <div class="acct"><span class="ic" style="background:#1877F2"><svg><use href="#p-fb"/></svg></span>Facebook<small>●</small></div>
-              <div class="acct"><span class="ic" style="background:#0A66C2"><svg><use href="#p-in"/></svg></span>LinkedIn<small>●</small></div>
-              <div class="acct"><span class="ic" style="background:#FF0000"><svg><use href="#p-yt"/></svg></span>YouTube<small>●</small></div>
-              <div class="acct"><span class="ic" style="background:#111"><svg><use href="#p-x"/></svg></span>X<small>●</small></div>
+              <div class="acct"><span class="ic" style="background:#E1306C"><svg><use href="#p-ig"/></svg></span>Instagram<small data-conn>Connected</small></div>
+              <div class="acct"><span class="ic" style="background:#1877F2"><svg><use href="#p-fb"/></svg></span>Facebook<small data-conn>Connected</small></div>
+              <div class="acct"><span class="ic" style="background:#0A66C2"><svg><use href="#p-in"/></svg></span>LinkedIn<small data-conn>Connected</small></div>
+              <div class="acct"><span class="ic" style="background:#FF0000"><svg><use href="#p-yt"/></svg></span>YouTube<small data-conn>Connected</small></div>
+              <div class="acct"><span class="ic" style="background:#111"><svg><use href="#p-x"/></svg></span>X<small data-conn>Connected</small></div>
             </aside>
             <div class="dash-main">
               <div class="panel">
                 <h4>AI agents</h4>
                 <div class="mini-agents">
-                  <div class="mini-agent"><span class="ai"><svg><use href="#i-pen"/></svg></span><div><b>Content Creator</b><span><i class="dot"></i>Writing captions</span></div></div>
-                  <div class="mini-agent"><span class="ai"><svg><use href="#i-cal"/></svg></span><div><b>Social Manager</b><span><i class="dot"></i>Scheduling</span></div></div>
-                  <div class="mini-agent"><span class="ai"><svg><use href="#i-chart"/></svg></span><div><b>Analytics Agent</b><span><i class="dot"></i>Analyzing</span></div></div>
-                  <div class="mini-agent"><span class="ai"><svg><use href="#i-trend"/></svg></span><div><b>Growth Agent</b><span><i class="dot warn"></i>Awaiting review</span></div></div>
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-pen"/></svg></span><div><b>Content Creator</b><span class="ag-s"><i class="dot"></i><em>Writing captions</em></span><i class="prog"><u></u></i></div></div>
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-cal"/></svg></span><div><b>Social Manager</b><span class="ag-s"><i class="dot"></i><em>Scheduling</em></span><i class="prog"><u></u></i></div></div>
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-chart"/></svg></span><div><b>Analytics Agent</b><span class="ag-s"><i class="dot"></i><em>Analyzing</em></span><i class="prog"><u></u></i></div></div>
+                  <div class="mini-agent"><span class="ai"><svg><use href="#i-trend"/></svg></span><div><b>Growth Agent</b><span class="ag-s"><i class="dot"></i><em>Scanning trends</em></span><i class="prog"><u></u></i></div></div>
                 </div>
               </div>
               <div class="dash-row two">
                 <div class="panel">
                   <h4>Campaign analytics · sample data</h4>
                   <div class="kpis">
-                    <div class="kpi"><b>48.2K</b><span>Reach</span> <em>+12%</em></div>
-                    <div class="kpi"><b>6.4%</b><span>Engagement</span> <em>+0.8</em></div>
-                    <div class="kpi"><b>1,204</b><span>New followers</span> <em>+9%</em></div>
+                    <div class="kpi"><b data-count="48200" data-f="k">48.2K</b><span>Reach</span> <em>+12%</em></div>
+                    <div class="kpi"><b data-count="6.4" data-f="pct">6.4%</b><span>Engagement</span> <em>+0.8</em></div>
+                    <div class="kpi"><b data-count="1204" data-f="int">1,204</b><span>New followers</span> <em>+9%</em></div>
                   </div>
-                  <svg class="spark-chart" viewBox="0 0 300 64" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs><path d="M0 50 C30 46 40 30 70 34 S120 52 150 30 210 14 240 20 280 6 300 8 V64 H0Z" fill="url(#sg)"/><path d="M0 50 C30 46 40 30 70 34 S120 52 150 30 210 14 240 20 280 6 300 8" fill="none" stroke="#7047EB" stroke-width="2.5" stroke-linecap="round"/></svg>
+                  <svg class="spark-chart" viewBox="0 0 300 64" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs><path d="M0 50 C30 46 40 30 70 34 S120 52 150 30 210 14 240 20 280 6 300 8 V64 H0Z" fill="url(#sg)" id="lvArea"/><path d="M0 50 C30 46 40 30 70 34 S120 52 150 30 210 14 240 20 280 6 300 8" fill="none" stroke="#7047EB" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" id="lvLine"/></svg>
                 </div>
                 <div class="panel">
                   <h4>Scheduled content</h4>
                   <ul class="sched">
                     <li><time>09:30</time>Product tips carousel<span class="st">Queued</span></li>
-                    <li><time>12:00</time>Founder story post<span class="st">Review</span></li>
+                    <li><time>12:00</time>Founder story post<span class="st" id="schedChip">Review</span></li>
                     <li><time>17:45</time>Weekly recap video<span class="st">Queued</span></li>
                   </ul>
                 </div>
@@ -933,7 +958,7 @@ $('#yr').textContent=new Date().getFullYear();
 
 /* ---------- Nav ---------- */
 var nav=$('#nav'),burger=$('#burger'),mm=$('#mmenu');
-function onScroll(){nav.classList.toggle('scrolled',window.scrollY>12)}
+function onScroll(){nav.classList.toggle('scrolled',window.scrollY>12);if(window.scrollY<200)('.nav-links a').forEach(function(a){a.classList.remove('active')})}
 onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 function setMenu(o){burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');mm.classList.toggle('open',o)}
 burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
@@ -944,7 +969,7 @@ window.addEventListener('resize',function(){if(window.innerWidth>=960)setMenu(fa
 var links=$$('.nav-links a');
 var secs=links.map(function(a){return $(a.getAttribute('href'))}).filter(Boolean);
 if('IntersectionObserver' in window){
-  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&window.scrollY>=200){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(function(s){spy.observe(s)});
   var top=$('#top');new IntersectionObserver(function(es){if(es[0].isIntersecting&&window.scrollY<200)links.forEach(function(a){a.classList.remove('active')})},{threshold:.6}).observe(top);
 }
@@ -1145,5 +1170,166 @@ $('#dlgForm').addEventListener('submit',function(e){e.preventDefault();var em=$(
   dlg.close();toast(curDemo==='start'||curDemo==='pricing'?'Demo only: nothing was saved. Thanks for trying the preview.':'Demo only: no action was taken.')});
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+/* ===== Hero motion (GSAP). Falls back to the CSS animations if GSAP is unavailable or motion is reduced. ===== */
+document.addEventListener('DOMContentLoaded',function(){
+'use strict';
+if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var small=matchMedia('(max-width:700px)').matches,fine=matchMedia('(hover:hover)').matches;
+if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+document.documentElement.classList.add('gsap');
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var ELL='\u2026';
+var live=true;
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){live=e[0].isIntersecting},{threshold:0}).observe($('#stage'));
+
+/* --- headline split --- */
+var l1=$('.hero-title .line:nth-child(1)>span'),l2=$('.hero-title .line:nth-child(2)>span');
+l1.innerHTML=l1.textContent.split(' ').map(function(w){return '<span class="w" style="display:inline-block">'+w+'</span>'}).join(' ');
+var words=$$('.w',l1);
+gsap.set([l1,l2],{x:0,y:0,yPercent:0});
+gsap.set('#stage',{autoAlpha:1,scale:1,y:0});
+gsap.set('.hero-cta',{autoAlpha:1,scale:1});
+
+/* --- entrance timeline --- */
+var clear='transform,opacity,visibility';
+var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+tl.fromTo('.hero .pill',{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.7,clearProps:clear},0)
+  .fromTo(words,{yPercent:120,rotate:5,autoAlpha:0},{yPercent:0,rotate:0,autoAlpha:1,duration:1,stagger:.09},.1)
+  .fromTo(l2,{yPercent:120,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:1},.5)
+  .fromTo('.hero-sub',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.8,clearProps:clear},.75)
+  .fromTo('.hero-cta .btn',{autoAlpha:0,y:22,scale:.92},{autoAlpha:1,y:0,scale:1,duration:.7,stagger:.1,ease:'back.out(1.5)',clearProps:clear},.95)
+  .fromTo('.hero-trust',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.7,clearProps:clear},1.2)
+  .fromTo('.dash',{autoAlpha:0,y:110,rotateX:22,scale:.9,transformOrigin:'50% 100%'},{autoAlpha:1,y:0,rotateX:0,scale:1,duration:1.5,ease:'power4.out'},.85)
+  .fromTo('.dash .panel',{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.8,stagger:.09,clearProps:clear},1.35)
+  .fromTo('.dash .acct',{autoAlpha:0,x:-14},{autoAlpha:1,x:0,duration:.6,stagger:.07,clearProps:clear},1.45)
+  .fromTo('.float',{autoAlpha:0,scale:.6,y:24},{autoAlpha:1,scale:1,y:0,duration:.9,stagger:.14,ease:'back.out(1.7)'},1.7)
+  .fromTo('.chip',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.6,stagger:.1,clearProps:clear},1.7);
+
+/* idle float loops start after the entrance */
+tl.add(function(){
+  gsap.to('.dash',{y:-10,duration:4.5,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  $$('.float').forEach(function(f,i){gsap.to(f,{y:i%2?12:-12,x:i%2?-6:6,duration:3.4+i*.55,yoyo:true,repeat:-1,ease:'sine.inOut'})});
+  initScroll();
+},'>');
+
+/* --- scroll parallax --- */
+function initScroll(){
+  if(!window.ScrollTrigger)return;
+  gsap.to('.hero-copy',{yPercent:-10,opacity:.3,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.dash',{scale:.95,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#stage',start:'top 70%',end:'bottom top',scrub:true}});
+  if(!small)[-40,-26,60,42].forEach(function(p,i){gsap.to('.f'+(i+1),{yPercent:p,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#stage',start:'top bottom',end:'bottom top',scrub:.6}})});
+}
+
+/* --- spotlight + magnetic CTA --- */
+if(fine&&!small){
+  var hero=$('.hero'),spot=$('#spot'),sx=gsap.quickTo(spot,'x',{duration:.7,ease:'power3'}),sy=gsap.quickTo(spot,'y',{duration:.7,ease:'power3'});
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();sx(e.clientX-r.left);sy(e.clientY-r.top);gsap.to(spot,{opacity:1,duration:.6,overwrite:'auto'})});
+  hero.addEventListener('pointerleave',function(){gsap.to(spot,{opacity:0,duration:.8})});
+  $$('.hero-cta .btn').forEach(function(b){
+    var p={x:0,y:0},ap=function(){b.style.translate=p.x.toFixed(1)+'px '+p.y.toFixed(1)+'px'};
+    var qx=gsap.quickTo(p,'x',{duration:.5,ease:'power3',onUpdate:ap}),qy=gsap.quickTo(p,'y',{duration:.5,ease:'power3',onUpdate:ap});
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.22);qy((e.clientY-r.top-r.height/2)*.35)});
+    b.addEventListener('pointerleave',function(){qx(0);qy(0)});
+  });
+}
+
+/* --- dashboard: connect accounts --- */
+$$('.acct').forEach(function(a,i){
+  var s=$('small',a);s.textContent='Connecting'+ELL;s.classList.add('pending');
+  gsap.delayedCall(2.1+i*.4,function(){s.textContent='Connected';s.classList.remove('pending');
+    gsap.fromTo(s,{scale:1.5},{scale:1,duration:.6,ease:'back.out(2.2)'});
+    gsap.fromTo(a,{backgroundColor:'rgba(139,92,246,.18)'},{backgroundColor:'rgba(139,92,246,0)',duration:1.2,clearProps:'backgroundColor'})});
+});
+
+/* --- dashboard: KPI counters --- */
+function fmt(v,f){return f==='k'?(v/1000).toFixed(1)+'K':f==='pct'?v.toFixed(1)+'%':Math.round(v).toLocaleString('en-US')}
+var kpis=$$('.kpi b[data-count]').map(function(b){
+  var o={v:0,f:b.dataset.f,to:+b.dataset.count,el:b};b.textContent=fmt(0,o.f);
+  gsap.to(o,{v:o.to,duration:2.2,delay:1.7,ease:'power2.out',onUpdate:function(){b.textContent=fmt(o.v,o.f)}});return o});
+gsap.delayedCall(4.5,function(){
+  setInterval(function(){if(!live||document.hidden)return;
+    var r=kpis[0],g=kpis[2];gsap.to(r,{v:r.v+40+Math.random()*90,duration:1.2,onUpdate:function(){r.el.textContent=fmt(r.v,r.f)}});
+    if(Math.random()>.5)gsap.to(g,{v:g.v+1+Math.round(Math.random()*3),duration:1,onUpdate:function(){g.el.textContent=fmt(g.v,g.f)}});
+  },2400)});
+
+/* --- dashboard: live scrolling chart --- */
+var lvLine=$('#lvLine'),lvArea=$('#lvArea');
+if(lvLine){
+  var N=22,data=[],val=45;
+  for(var i=0;i<=N;i++){val=Math.max(28,Math.min(90,val+(Math.random()-.38)*14));data.push(val)}
+  var step=300/(N-1);
+  var render=function(t){
+    var pts=data.map(function(v,i){return [(i-t)*step,58-(v/100)*52]});
+    var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(var i=1;i<pts.length;i++){var p=pts[i-1],c=pts[i],mx=(p[0]+c[0])/2;d+=' C'+mx.toFixed(1)+' '+p[1].toFixed(1)+' '+mx.toFixed(1)+' '+c[1].toFixed(1)+' '+c[0].toFixed(1)+' '+c[1].toFixed(1)}
+    lvLine.setAttribute('d',d);
+    lvArea.setAttribute('d',d+' L'+pts[pts.length-1][0].toFixed(1)+' 64 L'+pts[0][0].toFixed(1)+' 64Z');
+  };
+  render(1);
+  (function tick(){
+    gsap.delayedCall(1.6,function(){
+      if(!live||document.hidden){tick();return}
+      val=Math.max(28,Math.min(90,val+(Math.random()-.4)*16));data.push(val);
+      var o={t:1};
+      gsap.to(o,{t:2,duration:1.3,ease:'power1.inOut',onUpdate:function(){render(o.t)},onComplete:function(){data.shift();render(1);tick()}});
+    });
+  })();
+}
+
+/* --- dashboard: agents working --- */
+var TASKS=[
+ [['Writing captions',3.2],['Drafting 5 posts',3.6],['Polishing tone',2.6]],
+ [['Scheduling',3],['Optimizing send times',3.4],['Filling the calendar',3]],
+ [['Analyzing',3.4],['Finding patterns',3],['Building report',3.2]],
+ [['Scanning trends',3],['Testing ideas',3.4],['Awaiting review',2.8]]
+];
+$$('.mini-agent').forEach(function(card,i){
+  var em=$('em',card),dot=$('.dot',card),bar=$('.prog u',card);
+  (function run(j){
+    var t=TASKS[i][j%TASKS[i].length];
+    em.textContent=t[0];dot.classList.toggle('warn',t[0]==='Awaiting review');
+    gsap.fromTo(em,{autoAlpha:0,y:4},{autoAlpha:1,y:0,duration:.4});
+    gsap.fromTo(bar,{scaleX:0},{scaleX:1,duration:t[1],ease:'none',onComplete:function(){run(j+1)}});
+  })(0);
+});
+
+/* --- dashboard: floating chip stories --- */
+var f1s=$('#f1s'),f3n=$('#f3n'),f4s=$('#f4s'),f4t=$('#f4t');
+var f1=['Drafting 5 posts'+ELL,'Writing hooks'+ELL,'Picking hashtags'+ELL,'Checking brand tone'+ELL],a=0;
+setInterval(function(){if(!live||document.hidden)return;a=(a+1)%f1.length;gsap.fromTo(f1s,{autoAlpha:0,y:4},{autoAlpha:1,y:0,duration:.4});f1s.textContent=f1[a]},2600);
+var eng={v:2481};
+setInterval(function(){if(!live||document.hidden)return;gsap.to(eng,{v:eng.v+15+Math.round(Math.random()*45),duration:1.2,onUpdate:function(){f3n.textContent='+'+Math.round(eng.v).toLocaleString('en-US')+' engagements'}})},3200);
+var wf=[['Workflow running','2 of 5 steps done'],['Workflow running','3 of 5 steps done'],['Workflow running','4 of 5 steps done'],['Workflow complete','5 of 5 steps done']],w=3;
+setInterval(function(){if(!live||document.hidden)return;w=(w+1)%wf.length;gsap.fromTo([f4t,f4s],{autoAlpha:0,y:4},{autoAlpha:1,y:0,duration:.4,stagger:.05});f4t.textContent=wf[w][0];f4s.textContent=wf[w][1]},2200);
+
+/* --- dashboard: simulated approve and publish interaction --- */
+var feed=$('#feed');
+function pushFeed(t,s){var li=document.createElement('li');li.innerHTML='<span class="dot"></span><div>'+t+'<small>'+s+'</small></div>';feed.insertBefore(li,feed.firstChild);while(feed.children.length>5)feed.removeChild(feed.lastChild)}
+function offsetIn(el,root){var x=0,y=0;while(el&&el!==root){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}}
+function setChip(chip,txt,cls){chip.textContent=txt;chip.classList.remove('ok','warn');if(cls)chip.classList.add(cls)}
+function demo(){
+  if(!live||document.hidden){gsap.delayedCall(2,demo);return}
+  var dash=$('.dash'),cur=$('#fakeCursor'),chip=$('#schedChip'),rip=$('.ripple',cur);
+  var o=offsetIn(chip,dash),tx=o.x+chip.offsetWidth*.5,ty=o.y+chip.offsetHeight*.55;
+  setChip(chip,'Review','warn');
+  var t=gsap.timeline({onComplete:function(){gsap.delayedCall(4,demo)}});
+  t.set(cur,{x:dash.offsetWidth*.78,y:dash.offsetHeight*.72,autoAlpha:0,scale:1})
+   .to(cur,{autoAlpha:1,duration:.4})
+   .to(cur,{x:tx,y:ty,duration:1.5,ease:'power3.inOut'})
+   .to(cur,{scale:.82,duration:.1,yoyo:true,repeat:1})
+   .fromTo(rip,{scale:.2,autoAlpha:.8},{scale:1.7,autoAlpha:0,duration:.6},'<')
+   .add(function(){setChip(chip,'Approved','ok');gsap.fromTo(chip,{scale:1.3},{scale:1,duration:.5,ease:'back.out(2)'});pushFeed('You approved the Founder story post','Marketing Assistant, just now')})
+   .to(cur,{x:'+=70',y:'+=50',autoAlpha:0,duration:.8,ease:'power2.in'},'+=.3')
+   .add(function(){setChip(chip,'Queued',null)},'+=.5')
+   .add(function(){setChip(chip,'Published','ok');gsap.fromTo(chip,{scale:1.3},{scale:1,duration:.5,ease:'back.out(2)'});pushFeed('Social Manager published a post','Demo only, no real network');
+     if($('.f2'))gsap.fromTo('.f2',{scale:1},{scale:1.1,duration:.3,yoyo:true,repeat:1,ease:'power2.out'})},'+=1.4');
+}
+gsap.delayedCall(5.2,demo);
+});
+</script>
+
 </body>
 </html>
